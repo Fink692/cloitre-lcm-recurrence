@@ -2,6 +2,8 @@
 
 **Charles Backman** · Independent research note · AI-assisted
 
+The [follow-up note](prime-or-one.md) certifies the one-or-prime property through input ten quadrillion and gives complete counts, over the infinite sequence, for every odd prime up to 33,333. It includes the proof, checkers, and a downloadable table.
+
 Let $x_1=1$ and $x_n=2x_{n-1}+\operatorname{lcm}(x_{n-1},n)$ for $n\ge2$. Write $Q(n)=x_n/x_{n-1}-2$. Thus $x_n$ is A135507 and $Q(n)$ is A135508 at OEIS index $n-1$. Keeping the input $n$ explicit matters when discussing primes. [A135507](https://oeis.org/A135507) · [A135508](https://oeis.org/A135508)
 
 **Theorem 1.** For each odd prime $q$, only finitely many $n$ satisfy $q\mid Q(n)$. In fact, writing $v_q$ for the exponent of $q$ in a positive integer,
@@ -103,6 +105,8 @@ The independent integer check can be run with `python check_terms.py 1000000`. I
 For Lean, use a mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474` (Lean 4.33.1), with its Mathlib cache installed. From that checkout run `lake env lean /absolute/path/to/LcmValuation.lean`. Appending `#print axioms LcmRecurrence.valuation_blocks` and `#print axioms LcmRecurrence.a135507_twos` reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Provenance
+
+**Bibliographic correction.** Benoit Cloitre had already proved the exact coefficient-two valuation formula in Proposition 6.5 of *Primes in LCM recurrences*. The companion Lean theorem for A135507 formalizes that known result and the file also proves a general coefficient version. Cloitre’s Theorem 6.16 gives density one for coefficient two under Hypothesis 6.11. Sections 2–5 above argue for an unconditional estimate by using the guaranteed primes congruent to two modulo three. The first posted version of this note omitted this preprint. [Cloitre, §6](https://arxiv.org/abs/2510.18891)
 
 Benoit Cloitre introduced the sequence. Markus Schepke discusses this recurrence and its relation to twin primes in §3.2.2. Serafín Ruiz-Cabello connected a related coefficient-one LCM recurrence to least primes in arithmetic progressions. The proof above combines the coefficient-two witness criterion with a least-prime bound, an upper-bound sieve, and fixed-modulus prime counts. Historical priority for these consequences has not been established. [Schepke](https://primes.recommend.games/schepke_primzahlerzeugende_folgen.pdf) · [Ruiz-Cabello](https://arxiv.org/abs/1504.05041)
 

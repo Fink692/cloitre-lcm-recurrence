@@ -4,7 +4,7 @@
 
 The [follow-up note](prime-or-one.md) certifies the one-or-prime property through input ten quadrillion and gives complete counts, over the infinite sequence, for every odd prime up to 33,333. It includes the proof, checkers, and a downloadable table.
 
-Let $x_1=1$ and $x_n=2x_{n-1}+\operatorname{lcm}(x_{n-1},n)$ for $n\ge2$. Write $Q(n)=x_n/x_{n-1}-2$. Thus $x_n$ is A135507 and $Q(n)$ is A135508 at OEIS index $n-1$. Keeping the input $n$ explicit matters when discussing primes. [A135507](https://oeis.org/A135507) · [A135508](https://oeis.org/A135508)
+Let $x_1=1$ and $x_n=2x_{n-1}+\mathrm{lcm}(x_{n-1},n)$ for $n\ge2$. Write $Q(n)=x_n/x_{n-1}-2$. Thus $x_n$ is A135507 and $Q(n)$ is A135508 at OEIS index $n-1$. Keeping the input $n$ explicit matters when discussing primes. [A135507](https://oeis.org/A135507) · [A135508](https://oeis.org/A135508)
 
 **Theorem 1.** For each odd prime $q$, only finitely many $n$ satisfy $q\mid Q(n)$. In fact, writing $v_q$ for the exponent of $q$ in a positive integer,
 
@@ -54,18 +54,18 @@ Now let $J\to\infty$. The geometric series sums to $q/(q-1)^2$. Only fixed-modul
 
 ## 4. A sharper bound for McEachen’s actual exceptions
 
-**Theorem 3.** Restrict the count to primes $p$ for which $p-2$ is composite. Then
+**Theorem 3.** Let $B(X)$ count primes $p\le X$ for which $p-2$ is composite and $Q(p)\ne p$. Then
 
-$$\#\{p\le X:p\text{ prime},\ p-2\text{ composite},\ Q(p)\ne p\}
+$$B(X)
 \ll \frac{X\log\log X}{(\log X)^3}.$$
 
 Consider $X/2<p\le X$ and write $q$ for the least prime divisor of $p-2$. For large $X$ an exception must have $q\ge5$ by (1). Set $Y=X/4$ and $D=\sqrt X/(\log X)^B$ with $B$ a sufficiently large fixed constant. For each prime $5\le q\le D$, let $a_q$ denote the reduced class modulo $3q$ used in §2. A witness prime $5<r\le Y$ in that class would rule out every exception in this interval with this factor $q$.
 
-Call $q$ bad if no such witness exists. Then $\pi(Y;3q,a_q)\le1$, whereas $\operatorname{li}(Y)/\varphi(3q)\gg X/(q\log X)$ uniformly in this range. By Bombieri–Vinogradov in its prime-counting form, choosing $B$ large enough that $3D$ lies within its level for $Y$,
+Call $q$ bad if no such witness exists. Then $\pi(Y;3q,a_q)\le1$, whereas $\mathrm{li}(Y)/\varphi(3q)\gg X/(q\log X)$ uniformly in this range. By Bombieri–Vinogradov in its prime-counting form, choosing $B$ large enough that $3D$ lies within its level for $Y$,
 
 $$\sum_{q\text{ bad}}\frac{X}{q\log X}
 \ll\sum_{d\le3D}\max_{(a,d)=1}
-\left|\pi(Y;d,a)-\frac{\operatorname{li}(Y)}{\varphi(d)}\right|
+\left|\pi(Y;d,a)-\frac{\mathrm{li}(Y)}{\varphi(d)}\right|
 \ll\frac{X}{(\log X)^5}.$$
 
 Even counting every integer $p\equiv2\pmod q$ costs $O(X/q)$ per bad modulus. The resulting contribution is $O(X/(\log X)^4)$. The maximum over reduced residues is important here because $a_q$ varies with $q$. [Koukoulopoulos, Theorem 18.9 and Chapter 26](https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf)
@@ -78,9 +78,9 @@ For every upper twin prime $p>7$, its lower twin $r=p-2$ is $2$ modulo $3$ and e
 
 ## 5. Almost every quotient is one or prime
 
-**Theorem 4.** The number of composite values counted with their indices satisfies
+**Theorem 4.** Let $H(X)$ count the inputs $n$ from two through $X$ for which $Q(n)$ is composite. Then
 
-$$\#\{2\le n\le X:Q(n)\text{ composite}\}\ll X\frac{(\log\log X)^2}{(\log X)^2}.$$
+$$H(X)\ll X\frac{(\log\log X)^2}{(\log X)^2}.$$
 
 This concerns all indices, including composite inputs. Take a dyadic interval $X/2<n\le X$ and keep $D,Y$ from §4. For every prime power $b=q^j\le D$ with $q\ge5$, impose $r\equiv-2\pmod b$ and $r\equiv2\pmod3$. The specified class modulo $3b$ is reduced. If there is a prime $5<r\le Y$ in that class, then $b\mid x_r\mid x_{n-1}$. Otherwise call $b$ bad. The Bombieri–Vinogradov argument in §4 applies without change because the moduli $3b$ are distinct and $\varphi(3b)\le3b$. It gives
 

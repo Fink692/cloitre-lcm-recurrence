@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this research note using the following metadata. The note includes an AI contribution statement."
+title: "Odd prime divisors and the exceptional set of Cloitre’s LCM recurrence"
+authors:
+  - family-names: Backman
+    given-names: Charles
+url: "https://github.com/Fink692/cloitre-lcm-recurrence"
+type: generic
